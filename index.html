@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 🎂</title>
+
+<style>
+
+
+
+  
+  .open-btn{
+  animation:pulse 1.5s infinite;
+  box-shadow:0 0 20px rgba(255,77,136,.6);
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+
+
+.petal{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  animation:fallPetal 8s linear infinite;
+}
+@keyframes fallPetal{
+  to{transform:translateY(120vh) rotate(360deg);opacity:0}
+}
+
+
+.sparkle{
+  position:fixed;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  animation:sparkle 3s linear infinite;
+}
+@keyframes sparkle{
+  to{transform:translateY(-100vh);opacity:0}
+}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#ffeaf4);
+  overflow-x:hidden;
+}
+
+.card{
+  background:#fff0f7;
+  width:90%;
+  max-width:460px;
+  padding:30px;
+  border-radius:30px;
+  text-align:center;
+  margin:40px auto;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+  animation:fade .6s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.hidden{display:none}
+h1{color:#8b0045}
+
+button{
+  border:none;
+  padding:10px 18px;
+  margin:6px;
+  border-radius:20px;
+  background:#ff4d88;
+  color:#fff;
+  cursor:pointer;
+}
+
+.gifts{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+}
+
+.gift{
+  background:#ffe3f0;
+  width:48%;
+  margin:10px 0;
+  padding:18px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.letter-title{
+  font-size:26px;
+  color:#ff3366;
+}
+
+.letter-content{
+  background:#fff;
+  padding:20px;
+  border-radius:20px;
+  font-size:14px;
+  line-height:1.9;
+  color:#660033;
+  text-align:left;
+  min-height:200px;
+}
+
+/* Photos grid */
+.photos{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin:15px 0;
+}
+
+.photos img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:18px;
+  box-shadow:0 6px 15px rgba(255,77,136,0.3);
+}
+
+.typing::after{
+  content:"|";
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0}
+}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:#ff4d88;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  background:random;
+  top:-10px;
+  animation:fall 4s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg)}
+}
+
+
+
+.card{
+  transition:all .4s ease;
+}
+.hidden{
+  opacity:0;
+  transform:translateY(20px);
+  pointer-events:none;
+}
+
+
+
+
+.gift:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(255,77,136,.6);
+  transition:.3s;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="p1">
+  <h1>Happy Birthday KANNA 🎂</h1>
+  <p>This is just for you 💖</p>
+<button class="open-btn" onclick="confetti(); go(2)">OPEN</button>
+
+
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="p2">
+  <h1>Your Gifts 🎁</h1>
+  <div class="gifts">
+    <div class="gift" onclick="openGift(1)">🎂 Gift 1</div>
+    <div class="gift" onclick="openGift(2)">💌 Gift 2</div>
+    <div class="gift" onclick="openGift(3)">📸 Gift 3</div>
+    <div class="gift" onclick="openGift(4)">💖 Gift 4</div>
+    <div class="gift" onclick="openGift(5)">🌹 Gift 5</div>
+  </div>
+  <button id="finalBtn" class="hidden" onclick="go(8)">FINAL MESSAGE ❤️</button>
+</div>
+
+<!-- GIFT 1 -->
+<div class="card hidden" id="p3">
+  <h1>🎂 Birthday Wishes</h1>
+  <div class="letter-content typing" id="gift1"></div>
+  <button onclick="go(2)">BACK</button>
+</div>
+
+<!-- GIFT 2 -->
+<div class="card hidden" id="p4">
+  <h1 class="letter-title">💌 Love Letter</h1>
+  <div class="letter-content typing" id="gift2"></div>
+  <button onclick="go(2)">BACK</button>
+</div>
+
+<!-- GIFT 3 -->
+<div class="card hidden" id="p5">
+  <h1>Our Memories 📸</h1>
+
+  <div class="photos">
+    <img src="WhatsApp Image 2026-01-31 at 7.08.21 PM.jpeg">
+    <img src="WhatsApp Image 2026-01-31 at 6.55.01 PM (1).jpeg">
+    <img src="WhatsApp Image 2026-01-31 at 6.58.01 PM.jpeg">
+    <img src="WhatsApp Image 2026-01-31 at 6.55.02 PM.jpeg">
+  </div>
+
+  <p style="color:#660033;">
+    Every moment with you is my favorite 💕
+  </p>
+
+  <button onclick="go(2)">BACK</button>
+</div>
+
+<!-- GIFT 4 -->
+<div class="card hidden" id="p6">
+  <h1 class="letter-title">💖 I Wanna…</h1>
+  <div class="letter-content typing" id="gift4"></div>
+  <button onclick="go(2)">BACK</button>
+</div>
+
+<!-- GIFT 5 -->
+<div class="card hidden" id="p7">
+  <h1 class="letter-title">🌹 I Love You Kanna</h1>
+  <div class="letter-content typing" id="gift5"></div>
+  <button onclick="go(2)">BACK</button>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="p8">
+  <h1>You Are My Forever ❤️</h1>
+  <p>
+    ONCE AGAIN HAPPY BIRTHDAY KANNAAAAA<br>
+    <h2><b>LOVE YOU</b></h2>
+    Always be happy..Iam sure that i will be your side at any situation...<br>
+    No matter where life takes us,<br>
+    my heart will always choose you.<br>
+          Happy Birthday My Love.....💖<br>
+                            <h3> <i> itlu ni bharya........</i></h3> <br>
+                             
+ 
+  </p>
+</div>
+
+<script>
+let opened=[false,false,false,false,false];
+
+function go(n){
+ document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+ document.getElementById('p'+n).classList.remove('hidden');
+
+ if(n===3) typeText(gift1Text,"gift1");
+ if(n===4) typeText(gift2Text,"gift2");
+ if(n===6) typeText(gift4Text,"gift4");
+ if(n===7) typeText(gift5Text,"gift5");
+}
+
+function openGift(n){
+ opened[n-1]=true;
+ go(n+2);
+ if(opened.every(v=>v))
+   document.getElementById("finalBtn").classList.remove("hidden");
+}
+
+function typeText(text,id){
+ let el=document.getElementById(id);
+ el.innerHTML="";
+ let i=0;
+ let interval=setInterval(()=>{
+   el.innerHTML+=text.charAt(i);
+   i++;
+   if(i>=text.length) clearInterval(interval);
+ },20);
+}
+
+/* TEXT CONTENT */
+const gift1Text=`Birthday Wishes 🎂
+Happy birthday MY SOULMATE💖
+Every moment with you is magical💖
+Iam so lucky to have you in MY LIFE💖
+I wish may this year bring you happiness, love, and success 💖`;
+
+const gift2Text=`My love,
+
+I never imagined how much one person could mean to me until you came into my life.
+From the moment we met, everything changed.
+
+Even now, when we're apart, you're always in my thoughts.
+Whether it's a quiet moment at night or when I'm lost in a crowd,
+I still feel your presence in my heart.
+
+From the first day till now, the love you showed me is still the same.
+Your efforts on me make me INSANE.
+Every time when I need YOU, you're there for me.
+That makes me feel more happy and special.
+
+Falling in love with you was not planned,
+but it turned out to be the most perfect thing.
+I still remember the first day you sat beside me,
+the first call you made,
+the way we started talking, knowing each other,
+sharing everything, loving each other,
+the places we went, the memories we created.
+
+From the moment we met, my heart knew it had found home.
+I promise to hold you, cherish you, and love you endlessly ❤️
+
+Forever yours,
+– BUJJIAMMA 💖`;
+
+const gift3Text=`Every memory with you
+is my favorite memory.
+Forever us 📸❤️`;
+
+const gift4Text=`I wanna kiss you every minute of every hour of every day.
+I wanna hold you in my arms and feel you squeeze me back.
+I wanna make you feel wanted, comforted, prioritized, and loved.
+I wanna sleep with YOU and hold your hand,
+dance with YOU in every room,
+watch movies and series together,
+write little love notes for YOU,
+and spend my whole life with YOU.
+
+I miss you, babes.<br>
+ALWAYS. In all ways. ❤️`;
+
+const gift5Text=`I fell in love with you because you made me feel special.
+I fell in love with you because with you I can be who I really am.
+I fell in love with you because you love me for who I am.
+I fell in love with you because you support me and respect my choices.
+
+You make me feel like I can do anything.
+You accept me the way I am.
+You make me feel wanted and loved.
+You are everything I ever wanted.
+
+I will love you on your bad days.
+I will love you until my heart stops beating.
+I want to grow old with you,
+make memories with you,
+fall asleep next to you,
+come home to you,
+and choose you for the rest of my life.
+
+It is YOU. Always YOU. ❤️`;
+
+
+
+function heartBurst(){
+  for(let i=0;i<15;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=["❤️","💖","💕"][Math.floor(Math.random()*3)];
+    h.style.left=(50+Math.random()*20-10)+"vw";
+    h.style.fontSize=(12+Math.random()*18)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+
+
+
+setInterval(()=>{
+ let s=document.createElement("div");
+ s.className="sparkle";
+ s.style.left=Math.random()*100+"vw";
+ s.style.bottom="0";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),3000);
+},800);
+
+
+function confetti(){
+  for(let i=0;i<50;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    c.style.animationDuration=2+Math.random()*3+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+setInterval(()=>{
+ let p=document.createElement("div");
+ p.className="petal";
+ p.innerHTML="🌸";
+ p.style.left=Math.random()*100+"vw";
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),8000);
+},1500);
+
+
+function openGift(n){
+ opened[n-1]=true;
+ heartBurst();
+ go(n+2);
+ if(opened.every(v=>v))
+   document.getElementById("finalBtn").classList.remove("hidden");
+}
+
+
+/* Floating hearts */
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},500);
+
+
+if(n===8){
+  setInterval(()=>heartBurst(),2000);
+}
+
+</script>
+
+
+</body>
+</html>
